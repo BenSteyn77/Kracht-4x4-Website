@@ -33,7 +33,7 @@ if (grid) {
       const category = button.dataset.filter;
       let visible = 0;
       cards.forEach(card => {
-        const show = category === 'all' || card.dataset.category === category;
+        const show = category === 'all' || card.dataset.category.split(/\s+/).includes(category);
         card.hidden = !show;
         if (show) visible++;
       });

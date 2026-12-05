@@ -53,14 +53,22 @@
     ]
   }
   </script>
-</head>
+<style>
+.header-phones { display:flex; align-items:center; gap:8px; flex-shrink:0; }
+.header-phones .header-call { white-space:nowrap; }
+@media (max-width: 850px) {
+  .header-phones { order:3; flex-basis:100%; justify-content:center; padding-bottom:8px; }
+  .header-phones .header-call { display:inline-flex; padding:6px 10px; min-height:32px; align-items:center; }
+  .site-header .header-inner { height:auto; min-height:76px; flex-wrap:wrap; row-gap:4px; padding-top:8px; }
+}
+</style></head>
 <body class="page-exhaust">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="index.html" aria-label="Kracht 4x4 home"><img src="assets/site/kracht-lion.webp" width="240" height="240" alt=""><span>KRACHT <b>4×4</b><small>FITMENT CENTRE</small></span></a>
       <nav id="site-nav" class="main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="about-contact.html">About / Contact</a><a href="suppliers.html">Suppliers</a><a href="completed-jobs.html">Completed jobs</a></nav>
-      <a class="header-call" href="tel:+27788016268">078 801 6268</a>
+      <div class="header-phones"><a class="header-call" href="tel:+27788016268">078 801 6268</a><a class="header-call" href="tel:+27832360350" aria-label="Call Wynand on 083 236 0350">083 236 0350</a></div>
       <button class="nav-toggle" aria-label="Open menu" aria-controls="site-nav" aria-expanded="false"><span></span><span></span></button>
     </div>
   </header>
