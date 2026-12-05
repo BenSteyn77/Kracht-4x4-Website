@@ -27,7 +27,7 @@ document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Da
 
 const grid = document.querySelector('[data-filter-grid]');
 if (grid) {
-  const cards = Array.from(grid.children);
+  const cards = Array.from(grid.querySelectorAll('[data-category]'));
   document.querySelectorAll('[data-filter]').forEach(button => {
     button.addEventListener('click', () => {
       const category = button.dataset.filter;
@@ -38,6 +38,9 @@ if (grid) {
         if (show) visible++;
       });
       document.querySelectorAll('[data-filter]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+      grid.querySelectorAll('[data-job-group]').forEach(group => {
+        group.hidden = category !== 'all' && group.dataset.jobGroup !== category;
+      });
       const noun = grid.classList.contains('supplier-grid') ? 'supplier' : 'job';
       document.querySelector('.result-count').textContent = `${visible} ${noun}${visible === 1 ? '' : 's'}`;
     });

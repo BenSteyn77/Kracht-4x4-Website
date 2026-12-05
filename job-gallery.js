@@ -34,7 +34,7 @@ gallery.addEventListener('click', event => {
 for (const cover of document.querySelectorAll('[data-slides]')) {
   const slides = cover.dataset.slides.split('|');
   const coverImage = cover.querySelector('img');
-  const title = cover.closest('.job-card').querySelector('h3').textContent;
+  const title = cover.getAttribute('aria-label').replace(/^Open | gallery$/g, '');
   let current = 0;
   let timer;
   const stop = () => clearInterval(timer);
